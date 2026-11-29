@@ -3,32 +3,17 @@ package com.university;
 import java.util.ArrayList;
 import java.util.List;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@AllArgsConstructor
 public class User {
+    @Setter
     private String name;
-    private Cart cart;
-    private List<Order> orderHistory;
-
-    public User(String name) {
-        this.name = name;
-        this.cart = new Cart();
-        this.orderHistory = new ArrayList<>();
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Cart getCart() {
-        return cart;
-    }
-
-    public List<Order> getOrderHistory() {
-        return orderHistory;
-    }
+    private final Cart cart = new Cart();
+    private final List<Order> orderHistory = new ArrayList<>();
 
     public void addOrderToHistory(Order order) {
         orderHistory.add(order);

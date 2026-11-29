@@ -3,42 +3,22 @@ package com.university;
 import java.util.ArrayList;
 import java.util.List;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
 public class Order {
     private List<Product> products;
     private double totalPrice;
     private String status;
 
-    public Order() {
-    }
-
     public Order(Cart cart) {
         this.products = new ArrayList<>(cart.getProducts());
         this.totalPrice = cart.getTotalPrice();
         this.status = "Нове";
-    }
-
-    public List<Product> getProducts() {
-        return products;
-    }
-
-    public void setProducts(List<Product> products) {
-        this.products = products;
-    }
-
-    public double getTotalPrice() {
-        return totalPrice;
-    }
-
-    public void setTotalPrice(double totalPrice) {
-        this.totalPrice = totalPrice;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     @Override

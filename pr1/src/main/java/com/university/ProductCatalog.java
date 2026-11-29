@@ -3,12 +3,11 @@ package com.university;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductCatalog {
-    private List<Product> allProducts;
+import lombok.NoArgsConstructor;
 
-    public ProductCatalog() {
-        this.allProducts = new ArrayList<>();
-    }
+@NoArgsConstructor
+public class ProductCatalog {
+    private List<Product> allProducts = new ArrayList<>();
 
     public void addProduct(Product product) {
         allProducts.add(product);
